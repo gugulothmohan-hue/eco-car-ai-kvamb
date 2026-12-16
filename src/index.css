@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes pathFlowForward {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pathFlowReturn {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 48;
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-path-forward {
+  animation: pathFlowForward 1.6s linear infinite;
+}
+
+.animate-path-return {
+  animation: pathFlowReturn 1.6s linear infinite;
+}
+
+.animate-fan-low {
+  animation: spinSlow 2.4s linear infinite;
+}
+
+.animate-fan-medium {
+  animation: spinSlow 1.3s linear infinite;
+}
+
+.animate-fan-high {
+  animation: spinSlow 0.65s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-path-forward,
+  .animate-path-return,
+  .animate-fan-low,
+  .animate-fan-medium,
+  .animate-fan-high {
+    animation: none;
+  }
+}

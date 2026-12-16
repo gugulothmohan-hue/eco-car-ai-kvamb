@@ -1,0 +1,6 @@
+{
+  "name": "ECO-CAR AI",
+  "description": "Your Talking Smart-Home & Elderly Care Companion",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
